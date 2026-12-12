@@ -10,30 +10,47 @@ Sockets Links.
 4. Send and receive the message using the send function in socket.
 ## PROGRAM
 ### client.py
-```python
-import socket 
-s=socket.socket() 
-s.connect(('localhost',8001)) 
-while True: 
-    msg=input("Client > ") 
-    s.send(msg.encode()) 
-    print("Server > ",s.recv(1024).decode())
+```
+import socket
+
+with socket.socket() as client:
+    client.connect(("localhost", 7000))
+    while True:
+        message = input("Client > ")
+        if not message:
+            break
+        client.sendall(message.encode())
+        response = client.recv(1024)
+        if not response:
+            break
+        print("Server >", response.decode())
+
+
 ```
 ### server.py
-```python
-import socket 
-s=socket.socket() 
-s.bind(('localhost',8001)) 
-s.listen(5) 
-c,addr=s.accept() 
-while True: 
-    ClientMessage=c.recv(1024).decode() 
-    c.send(ClientMessage.encode())
 ```
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/db65084a-4c59-46f1-be5c-909795c41eee" />
+import socket
+
+with socket.socket() as server:
+    server.bind(("localhost", 7000))
+    server.listen(1)
+    print("Waiting for client on localhost:7000...")
+    connection, address = server.accept()
+    with connection:
+        print(f"Connected by {address}")
+        while True:
+            message = connection.recv(1024)
+            if not message:
+                break
+            connection.sendall(message)
+
+
+```
 
 ## OUPUT
-<img width="1103" height="375" alt="image" src="https://github.com/user-attachments/assets/428340a4-464d-40b8-b0d5-007c876bf6b5" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e44fa4a7-04fc-4ed5-860f-b6a8ae0cc3b3" />
+
+
 
 ## RESULT
 Thus, the python program for creating Echo Client and Echo Server using TCP Sockets Links 
